@@ -14,6 +14,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - Add connect and total timeouts to the `SCCMPush` inventory requests
 - `SCCMCollect` loads device data by batches of 500 devices instead of 8 SQL Server queries per device
 
+### Changed
+
+- Make the plugin compatible with the Content Security Policy
+
 ## [2.6.2] - 2026-11-05
 
 ### Fixed
