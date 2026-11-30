@@ -45,7 +45,7 @@ use function Safe\mb_convert_encoding;
 
 class PluginSccmSccm
 {
-    // ponytail: 500 ids x 2 placeholders (software UNION) stays under the 2100 parameters of SQL Server; memory grows with the chunk
+    // 500 ids x 2 placeholders (software UNION) stays under the 2100 parameters of SQL Server; memory grows with the chunk
     public const PREFETCH_CHUNK_SIZE = 500;
 
     public array $devices;
@@ -201,7 +201,7 @@ class PluginSccmSccm
 
         $rows = [];
         $i    = 0;
-        while (($tab = sqlsrv_fetch_array($result, SQLSRV_FETCH_ASSOC)) && $i < $limit) {
+        while (($tab = $sccm_db->fetch_assoc($result)) && $i < $limit) {
             $device_id = $tab['__device_id'];
             unset($tab['__device_id']);
             $rows[$device_id][] = $this->sanitizeRow($tab);

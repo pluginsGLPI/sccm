@@ -32,6 +32,7 @@
 use Glpi\Exception\Http\BadRequestHttpException;
 
 use function Safe\sqlsrv_close;
+use function Safe\sqlsrv_fetch_array;
 use function Safe\sqlsrv_query;
 
 class PluginSccmSccmdb
@@ -82,6 +83,11 @@ class PluginSccmSccmdb
         }
 
         return $result;
+    }
+
+    public function fetch_assoc($result): ?array
+    {
+        return sqlsrv_fetch_array($result, SQLSRV_FETCH_ASSOC);
     }
 
     public function FormatErrors(array $errors): void

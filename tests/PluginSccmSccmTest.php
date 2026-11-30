@@ -170,6 +170,49 @@ class PluginSccmSccmTest extends GLPITestCase
         }
     }
 
+    public function testPrefetchQueriesEachTypeOnceWithAllIds(): void
+    {
+        $sccm    = (new ReflectionClass(PluginSccmSccm::class))->newInstanceWithoutConstructor();
+        $sccm_db = $this->getMockBuilder(PluginSccmSccmdb::class)->disableOriginalConstructor()->getMock();
+
+        $calls = [];
+        $sccm_db->expects($this->exactly(8))->method('exec_query')
+            ->willReturnCallback(function (string $query, array $params) use (&$calls) {
+                $calls[] = [$query, $params];
+                return $query;
+            });
+        $memory_rows = [
+            ['__device_id' => 42, 'Mem-Capacity' => 8192],
+            ['__device_id' => 43, 'Mem-Capacity' => 4096],
+            ['__device_id' => 42, 'Mem-Capacity' => 2048],
+        ];
+        $sccm_db->method('fetch_assoc')->willReturnCallback(
+            function (string $query) use (&$memory_rows) {
+                return str_contains($query, 'v_GS_PHYSICAL_MEMORY') ? array_shift($memory_rows) : null;
+            },
+        );
+
+        $sccm->prefetch($sccm_db, [42, 43, 44]);
+
+        foreach ($calls as [$query, $params]) {
+            $this->assertStringNotContainsString('{device_ids}', $query);
+            $placeholders = substr_count($query, 'IN (?,?,?)');
+            $this->assertGreaterThan(0, $placeholders, $query);
+            $this->assertSame(substr_count($query, '?'), count($params), $query);
+            $this->assertSame(array_merge(...array_fill(0, $placeholders, [42, 43, 44])), $params, $query);
+        }
+
+        // Software is a UNION of the 32 and 64 bits views: the ids are bound twice
+        $software = array_values(array_filter($calls, fn($c) => str_contains($c[0], 'v_GS_ADD_REMOVE_PROGRAMS_64')));
+        $this->assertCount(1, $software);
+        $this->assertSame([42, 43, 44, 42, 43, 44], $software[0][1]);
+
+        // Rows are grouped by device and "__device_id" is removed
+        $this->assertSame([['Mem-Capacity' => 8192], ['Mem-Capacity' => 2048]], $sccm->getMemories($sccm_db, 42));
+        $this->assertSame([['Mem-Capacity' => 4096]], $sccm->getMemories($sccm_db, 43));
+        $this->assertSame([], $sccm->getMemories($sccm_db, 44));
+    }
+
     public function testPrefetchedDevicesAreServedFromMemory(): void
     {
         $sccm    = (new ReflectionClass(PluginSccmSccm::class))->newInstanceWithoutConstructor();
