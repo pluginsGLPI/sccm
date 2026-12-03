@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-25 03:30+0000\n"
+"POT-Creation-Date: 2026-12-02 20:08+0000\n"
 "PO-Revision-Date: 2018-08-21 14:04+0000\n"
 "Last-Translator: Kaya Zeren <kayazeren@gmail.com>, 2026\n"
 "Language-Team: Turkish (Turkey) (https://app.transifex.com/teclib/teams/28042/tr_TR/)\n"
@@ -81,6 +81,45 @@ msgstr "Son GLPI envanteri tarihi olarak LastHWScan kullanılsın"
 msgid "Test connection"
 msgstr "Bağlantıyı sına"
 
+#: inc/config.class.php:64
+msgid "SCCM Configuration"
+msgid_plural "SCCM Configurations"
+msgstr[0] "SCCM yapılandırması"
+msgstr[1] "SCCM yapılandırmaları"
+
+#: inc/menu.class.php:36 inc/menu.class.php:41 inc/sccm.class.php:67
+#: setup.php:99
+msgid "SCCM"
+msgstr "SCCM"
+
+#: inc/sccm.class.php:54
+msgid "cURL extension (PHP) is required... !!"
+msgstr "cURL eklentisi (PHP) gerekli... !!"
+
+#: inc/sccm.class.php:60
+msgid "SQLSRV extension (PHP) is required... !!"
+msgstr "SQLSRV eklentisi (PHP) gerekli... !!"
+
+#: inc/sccm.class.php:76
+msgid "Cannot connect to SCCM database"
+msgstr "SCCM veri tabanı ile bağlantı kurulamadı"
+
+#: inc/sccm.class.php:390
+msgid "Interface - SCCMCollect"
+msgstr "Arayüz - SCCMCollect"
+
+#: inc/sccm.class.php:394
+msgid "Interface - SCCMPush"
+msgstr "Arayüz - SCCMPush"
+
+#: inc/sccm.class.php:407
+msgid "Collect is disabled by configuration."
+msgstr "Derleme seçeneği yapılandırmada devre dışı bırakılmış."
+
+#: inc/sccm.class.php:546
+msgid "Push is disabled by configuration."
+msgstr "İtme seçeneği yapılandırmada devre dışı bırakılmış."
+
 #: front/config.form.php:52
 msgid "Login successful"
 msgstr "Oturum açıldı"
@@ -96,42 +135,3 @@ msgstr "Bağlantı kuruldu"
 #: front/config.form.php:65
 msgid "Connection failed. Check your settings."
 msgstr "Bağlantı kurulamadı. Ayarlarınızı denetleyin."
-
-#: inc/sccm.class.php:54
-msgid "cURL extension (PHP) is required... !!"
-msgstr "cURL eklentisi (PHP) gerekli... !!"
-
-#: inc/sccm.class.php:60
-msgid "SQLSRV extension (PHP) is required... !!"
-msgstr "SQLSRV eklentisi (PHP) gerekli... !!"
-
-#: inc/sccm.class.php:67 inc/menu.class.php:36 inc/menu.class.php:41
-#: setup.php:99
-msgid "SCCM"
-msgstr "SCCM"
-
-#: inc/sccm.class.php:76
-msgid "Cannot connect to SCCM database"
-msgstr "SCCM veri tabanı ile bağlantı kurulamadı"
-
-#: inc/sccm.class.php:391
-msgid "Interface - SCCMCollect"
-msgstr "Arayüz - SCCMCollect"
-
-#: inc/sccm.class.php:395
-msgid "Interface - SCCMPush"
-msgstr "Arayüz - SCCMPush"
-
-#: inc/sccm.class.php:408
-msgid "Collect is disabled by configuration."
-msgstr "Derleme seçeneği yapılandırmada devre dışı bırakılmış."
-
-#: inc/sccm.class.php:547
-msgid "Push is disabled by configuration."
-msgstr "İtme seçeneği yapılandırmada devre dışı bırakılmış."
-
-#: inc/config.class.php:64
-msgid "SCCM Configuration"
-msgid_plural "SCCM Configurations"
-msgstr[0] "SCCM yapılandırması"
-msgstr[1] "SCCM yapılandırmaları"

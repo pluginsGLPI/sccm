@@ -1,0 +1,138 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# 
+# Translators:
+# Diego Nobre <diego@koruma.com.br>, 2026
+# 
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 23:49+0000\n"
+"PO-Revision-Date: 2018-08-21 14:04+0000\n"
+"Last-Translator: Diego Nobre <diego@koruma.com.br>, 2026\n"
+"Language-Team: Portuguese (Brazil) (https://app.transifex.com/teclib/teams/28042/pt_BR/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_BR\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+
+#: templates/config.html.twig inc/config.class.php:89
+msgid "Enable synchronization"
+msgstr "Habilitar sincronização"
+
+#: templates/config.html.twig inc/config.class.php:97
+msgid "Server hostname (MSSQL)"
+msgstr "Nome de host do servidor (MSSQL)"
+
+#: templates/config.html.twig inc/config.class.php:105
+msgid "Database name"
+msgstr "Nome do banco de dados"
+
+#: templates/config.html.twig
+msgid "Username"
+msgstr "Nome de usuário"
+
+#: templates/config.html.twig
+msgid "Password"
+msgstr "Senha"
+
+#: templates/config.html.twig inc/config.class.php:113
+msgid "Collection name"
+msgstr "Nome da coleção"
+
+#: templates/config.html.twig
+msgid "Leave empty to collect all devices"
+msgstr "Deixe em branco para coletar todos os dispositivos"
+
+#: templates/config.html.twig
+msgid "Inventory server base URL"
+msgstr "URL base do servidor de inventário"
+
+#: templates/config.html.twig
+msgid "Verify SSL certificate"
+msgstr "Verificar certificado SSL"
+
+#: templates/config.html.twig
+msgid "Use NTLM authentication"
+msgstr "Use a autenticação NTLM"
+
+#: templates/config.html.twig
+msgid "Send credentials to other hosts too"
+msgstr "Envie as credenciais para outros hosts também"
+
+#: templates/config.html.twig
+msgid "Use specific authentication information"
+msgstr "Use informações de autenticação específicas"
+
+#: templates/config.html.twig
+msgid "Value for specific authentication"
+msgstr "Valor para autenticação específica"
+
+#: templates/config.html.twig
+msgid "Use LastHWScan as GLPI last inventory date"
+msgstr "Utilizar LastHWScan como a data do último inventário no GLPI"
+
+#: templates/config.html.twig
+msgid "Test connection"
+msgstr "Testar conexão"
+
+#: inc/config.class.php:64
+msgid "SCCM Configuration"
+msgid_plural "SCCM Configurations"
+msgstr[0] "Configuração do SCCM"
+msgstr[1] "Configurações do SCCM"
+msgstr[2] "Configurações do SCCM"
+
+#: inc/menu.class.php:36 inc/menu.class.php:41 inc/sccm.class.php:67
+#: setup.php:99
+msgid "SCCM"
+msgstr "SCCM"
+
+#: inc/sccm.class.php:54
+msgid "cURL extension (PHP) is required... !!"
+msgstr "A extensão cURL (PHP) é necessária... !!"
+
+#: inc/sccm.class.php:60
+msgid "SQLSRV extension (PHP) is required... !!"
+msgstr "A extensão SQLSRV (PHP) é necessária... !!"
+
+#: inc/sccm.class.php:76
+msgid "Cannot connect to SCCM database"
+msgstr "Não é possível conectar ao banco de dados do SCCM"
+
+#: inc/sccm.class.php:390
+msgid "Interface - SCCMCollect"
+msgstr "Interface - SCCMColetar"
+
+#: inc/sccm.class.php:394
+msgid "Interface - SCCMPush"
+msgstr "Interface – SCCMPush"
+
+#: inc/sccm.class.php:407
+msgid "Collect is disabled by configuration."
+msgstr "A coleta está desativada por configuração."
+
+#: inc/sccm.class.php:546
+msgid "Push is disabled by configuration."
+msgstr "O envio (push) está desativado por configuração."
+
+#: front/config.form.php:52
+msgid "Login successful"
+msgstr "Login realizado com sucesso"
+
+#: front/config.form.php:54
+msgid "Incorrect login"
+msgstr "Login incorreto"
+
+#: front/config.form.php:63
+msgid "Connection successful!"
+msgstr "Conexão bem-sucedida!"
+
+#: front/config.form.php:65
+msgid "Connection failed. Check your settings."
+msgstr "Falha na conexão. Verifique suas configurações."
