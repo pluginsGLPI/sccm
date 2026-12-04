@@ -7,13 +7,13 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 03:43+0000\n"
-"PO-Revision-Date: 2026-09-28 03:43+0000\n"
+"POT-Creation-Date: 2026-12-03 23:49+0000\n"
+"PO-Revision-Date: 2026-12-03 23:49+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
 "Language: en_GB\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=ASCII\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
@@ -77,6 +77,45 @@ msgstr "Use LastHWScan as GLPI last inventory date"
 msgid "Test connection"
 msgstr "Test connection"
 
+#: inc/config.class.php:64
+msgid "SCCM Configuration"
+msgid_plural "SCCM Configurations"
+msgstr[0] "SCCM Configuration"
+msgstr[1] "SCCM Configurations"
+
+#: inc/menu.class.php:36 inc/menu.class.php:41 inc/sccm.class.php:67
+#: setup.php:99
+msgid "SCCM"
+msgstr "SCCM"
+
+#: inc/sccm.class.php:54
+msgid "cURL extension (PHP) is required... !!"
+msgstr "cURL extension (PHP) is required... !!"
+
+#: inc/sccm.class.php:60
+msgid "SQLSRV extension (PHP) is required... !!"
+msgstr "SQLSRV extension (PHP) is required... !!"
+
+#: inc/sccm.class.php:76
+msgid "Cannot connect to SCCM database"
+msgstr "Cannot connect to SCCM database"
+
+#: inc/sccm.class.php:390
+msgid "Interface - SCCMCollect"
+msgstr "Interface - SCCMCollect"
+
+#: inc/sccm.class.php:394
+msgid "Interface - SCCMPush"
+msgstr "Interface - SCCMPush"
+
+#: inc/sccm.class.php:407
+msgid "Collect is disabled by configuration."
+msgstr "Collect is disabled by configuration."
+
+#: inc/sccm.class.php:546
+msgid "Push is disabled by configuration."
+msgstr "Push is disabled by configuration."
+
 #: front/config.form.php:52
 msgid "Login successful"
 msgstr "Login successful"
@@ -92,42 +131,3 @@ msgstr "Connection successful!"
 #: front/config.form.php:65
 msgid "Connection failed. Check your settings."
 msgstr "Connection failed. Check your settings."
-
-#: inc/sccm.class.php:54
-msgid "cURL extension (PHP) is required... !!"
-msgstr "cURL extension (PHP) is required... !!"
-
-#: inc/sccm.class.php:60
-msgid "SQLSRV extension (PHP) is required... !!"
-msgstr "SQLSRV extension (PHP) is required... !!"
-
-#: inc/sccm.class.php:67 inc/menu.class.php:36 inc/menu.class.php:41
-#: setup.php:99
-msgid "SCCM"
-msgstr "SCCM"
-
-#: inc/sccm.class.php:76
-msgid "Cannot connect to SCCM database"
-msgstr "Cannot connect to SCCM database"
-
-#: inc/sccm.class.php:391
-msgid "Interface - SCCMCollect"
-msgstr "Interface - SCCMCollect"
-
-#: inc/sccm.class.php:395
-msgid "Interface - SCCMPush"
-msgstr "Interface - SCCMPush"
-
-#: inc/sccm.class.php:408
-msgid "Collect is disabled by configuration."
-msgstr "Collect is disabled by configuration."
-
-#: inc/sccm.class.php:547
-msgid "Push is disabled by configuration."
-msgstr "Push is disabled by configuration."
-
-#: inc/config.class.php:64
-msgid "SCCM Configuration"
-msgid_plural "SCCM Configurations"
-msgstr[0] "SCCM Configuration"
-msgstr[1] "SCCM Configurations"
