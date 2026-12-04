@@ -63,7 +63,7 @@ msgstr "Utiliser l'authentification NTLM"
 
 #: templates/config.html.twig
 msgid "Send credentials to other hosts too"
-msgstr "Faire suivre les informations d'authentifciation au serveur"
+msgstr "Faire suivre les informations d'authentification au serveur"
 
 #: templates/config.html.twig
 msgid "Use specific authentication information"
