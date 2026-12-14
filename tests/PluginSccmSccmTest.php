@@ -154,4 +154,80 @@ class PluginSccmSccmTest extends GLPITestCase
 
         $this->assertStringContainsString("N'It''s O''Brien''s'", $query);
     }
+
+    public function testDeviceQueriesAreBatchable(): void
+    {
+        $sccm    = (new ReflectionClass(PluginSccmSccm::class))->newInstanceWithoutConstructor();
+        $queries = (new ReflectionMethod(PluginSccmSccm::class, 'getDeviceQueries'))->invoke($sccm);
+
+        $this->assertSame(
+            ['processors', 'network', 'software', 'memories', 'videos', 'sounds', 'storages', 'medias'],
+            array_keys($queries),
+        );
+        foreach ($queries as $type => $query) {
+            $this->assertStringContainsString('{device_ids}', $query, $type);
+            $this->assertStringContainsString('"__device_id"', $query, $type);
+        }
+    }
+
+    public function testPrefetchQueriesEachTypeOnceWithAllIds(): void
+    {
+        $sccm    = (new ReflectionClass(PluginSccmSccm::class))->newInstanceWithoutConstructor();
+        $sccm_db = $this->getMockBuilder(PluginSccmSccmdb::class)->disableOriginalConstructor()->getMock();
+
+        $calls = [];
+        $sccm_db->expects($this->exactly(8))->method('exec_query')
+            ->willReturnCallback(function (string $query, array $params) use (&$calls) {
+                $calls[] = [$query, $params];
+                return $query;
+            });
+        $memory_rows = [
+            ['__device_id' => 42, 'Mem-Capacity' => 8192],
+            ['__device_id' => 43, 'Mem-Capacity' => 4096],
+            ['__device_id' => 42, 'Mem-Capacity' => 2048],
+        ];
+        $sccm_db->method('fetch_assoc')->willReturnCallback(
+            function (string $query) use (&$memory_rows) {
+                return str_contains($query, 'v_GS_PHYSICAL_MEMORY') ? array_shift($memory_rows) : null;
+            },
+        );
+
+        $sccm->prefetch($sccm_db, [42, 43, 44]);
+
+        foreach ($calls as [$query, $params]) {
+            $this->assertStringNotContainsString('{device_ids}', $query);
+            $placeholders = substr_count($query, 'IN (?,?,?)');
+            $this->assertGreaterThan(0, $placeholders, $query);
+            $this->assertSame(substr_count($query, '?'), count($params), $query);
+            $this->assertSame(array_merge(...array_fill(0, $placeholders, [42, 43, 44])), $params, $query);
+        }
+
+        // Software is a UNION of the 32 and 64 bits views: the ids are bound twice
+        $software = array_values(array_filter($calls, fn($c) => str_contains($c[0], 'v_GS_ADD_REMOVE_PROGRAMS_64')));
+        $this->assertCount(1, $software);
+        $this->assertSame([42, 43, 44, 42, 43, 44], $software[0][1]);
+
+        // Rows are grouped by device and "__device_id" is removed
+        $this->assertSame([['Mem-Capacity' => 8192], ['Mem-Capacity' => 2048]], $sccm->getMemories($sccm_db, 42));
+        $this->assertSame([['Mem-Capacity' => 4096]], $sccm->getMemories($sccm_db, 43));
+        $this->assertSame([], $sccm->getMemories($sccm_db, 44));
+    }
+
+    public function testPrefetchedDevicesAreServedFromMemory(): void
+    {
+        $sccm    = (new ReflectionClass(PluginSccmSccm::class))->newInstanceWithoutConstructor();
+        $sccm_db = $this->getMockBuilder(PluginSccmSccmdb::class)->disableOriginalConstructor()->getMock();
+        $sccm_db->expects($this->never())->method('exec_query');
+
+        $row = ['Mem-Capacity' => 8192];
+        (new ReflectionProperty(PluginSccmSccm::class, 'prefetched'))->setValue($sccm, ['memories' => [42 => [$row, $row]]]);
+        (new ReflectionProperty(PluginSccmSccm::class, 'prefetched_ids'))->setValue($sccm, [42 => true, 43 => true]);
+
+        $this->assertSame([$row, $row], $sccm->getMemories($sccm_db, '42'));
+        $this->assertSame([$row], $sccm->getMemories($sccm_db, 42, 1));
+        // Prefetched device without data of this type: no fallback query
+        $this->assertSame([], $sccm->getMemories($sccm_db, 43));
+        $this->assertSame([], $sccm->getSoftware($sccm_db, 43));
+        $this->assertSame([], $sccm->getDatas($sccm_db, 'unknown', 42));
+    }
 }

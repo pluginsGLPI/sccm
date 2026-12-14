@@ -74,9 +74,13 @@ function plugin_init_sccm()
     /** @var array $PLUGIN_HOOKS */
     global $PLUGIN_HOOKS;
 
+<<<<<<< HEAD
     $plugin = new Plugin();
 
     if ($plugin->isActivated("sccm") && Session::getLoginUserID() && Session::haveRight(Config::$rightname, UPDATE)) {
+=======
+    if (Session::getLoginUserID() && Session::haveRight("config", UPDATE)) {
+>>>>>>> 1aafaab ([Perf] Reduce SQL queries per request and add timeouts to SCCM connections (#208))
         $PLUGIN_HOOKS[Hooks::CONFIG_PAGE]['sccm'] = "front/config.php";
         $PLUGIN_HOOKS[Hooks::MENU_TOADD]['sccm'] = ['config' => PluginSccmMenu::class];
     }

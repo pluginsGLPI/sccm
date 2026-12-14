@@ -14,6 +14,13 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 =======
 ## [Unreleased]
 
+### Fixed
+
+- Remove 2 SQL queries run by the plugin on every GLPI request
+- Saving an SCCM configuration no longer waits on the SQL Server connection; `Test connection` now times out after 5 seconds
+- Add connect and total timeouts to the `SCCMPush` inventory requests
+- `SCCMCollect` loads device data by batches of 500 devices instead of 8 SQL Server queries per device
+
 ### Changed
 
 - Make the plugin compatible with the Content Security Policy
