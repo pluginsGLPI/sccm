@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 20:08+0000\n"
+"POT-Creation-Date: 2027-01-01 05:26+0000\n"
 "PO-Revision-Date: 2018-08-21 14:04+0000\n"
 "Last-Translator: Pedro Rocha <jpnr79@gmail.com>, 2026\n"
 "Language-Team: Portuguese (Portugal) (https://app.transifex.com/teclib/teams/28042/pt_PT/)\n"
@@ -81,17 +81,17 @@ msgstr "Usar LastHWScan como data de último inventário GLPI"
 msgid "Test connection"
 msgstr "Testar ligação"
 
+#: setup.php:99 inc/sccm.class.php:67 inc/menu.class.php:36
+#: inc/menu.class.php:41
+msgid "SCCM"
+msgstr "SCCM"
+
 #: inc/config.class.php:64
 msgid "SCCM Configuration"
 msgid_plural "SCCM Configurations"
 msgstr[0] "Configuração SCCM"
 msgstr[1] "Configurações SCCM"
 msgstr[2] "Configurações SCCM"
-
-#: inc/menu.class.php:36 inc/menu.class.php:41 inc/sccm.class.php:67
-#: setup.php:99
-msgid "SCCM"
-msgstr "SCCM"
 
 #: inc/sccm.class.php:54
 msgid "cURL extension (PHP) is required... !!"
