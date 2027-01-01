@@ -1,14 +1,14 @@
 # English translations for PACKAGE package.
-# Copyright (C) 2026 THE PACKAGE'S COPYRIGHT HOLDER
+# Copyright (C) 2027 THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
-# Automatically generated, 2026.
+# Automatically generated, 2027.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 06:18+0000\n"
-"PO-Revision-Date: 2026-12-07 06:18+0000\n"
+"POT-Creation-Date: 2027-01-01 05:26+0000\n"
+"PO-Revision-Date: 2027-01-01 05:26+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
 "Language: en_GB\n"
@@ -77,16 +77,16 @@ msgstr "Use LastHWScan as GLPI last inventory date"
 msgid "Test connection"
 msgstr "Test connection"
 
+#: setup.php:99 inc/sccm.class.php:67 inc/menu.class.php:36
+#: inc/menu.class.php:41
+msgid "SCCM"
+msgstr "SCCM"
+
 #: inc/config.class.php:64
 msgid "SCCM Configuration"
 msgid_plural "SCCM Configurations"
 msgstr[0] "SCCM Configuration"
 msgstr[1] "SCCM Configurations"
-
-#: inc/menu.class.php:36 inc/menu.class.php:41 inc/sccm.class.php:67
-#: setup.php:99
-msgid "SCCM"
-msgstr "SCCM"
 
 #: inc/sccm.class.php:54
 msgid "cURL extension (PHP) is required... !!"

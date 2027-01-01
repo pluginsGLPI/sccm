@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 06:18+0000\n"
+"POT-Creation-Date: 2027-01-01 05:26+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -78,16 +78,16 @@ msgstr ""
 msgid "Test connection"
 msgstr ""
 
+#: setup.php:99 inc/sccm.class.php:67 inc/menu.class.php:36
+#: inc/menu.class.php:41
+msgid "SCCM"
+msgstr ""
+
 #: inc/config.class.php:64
 msgid "SCCM Configuration"
 msgid_plural "SCCM Configurations"
 msgstr[0] ""
 msgstr[1] ""
-
-#: inc/menu.class.php:36 inc/menu.class.php:41 inc/sccm.class.php:67
-#: setup.php:99
-msgid "SCCM"
-msgstr ""
 
 #: inc/sccm.class.php:54
 msgid "cURL extension (PHP) is required... !!"
